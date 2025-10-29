@@ -1,0 +1,9 @@
+# Ignore sensitive files
+.env
+chatbot-backend/.env
+chatbot-frontend/.env
+
+# Ignore dependencies
+node_modules/
+chatbot-backend/node_modules/
+chatbot-frontend/node_modules/

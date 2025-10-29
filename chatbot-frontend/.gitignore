@@ -1,0 +1,8 @@
+# Ignore the 10,000+ files in node_modules
+node_modules
+
+# Ignore the production build folder
+build
+
+# Ignore any .env files
+.env

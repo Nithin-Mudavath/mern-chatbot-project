@@ -1,0 +1,132 @@
+/* --- BODY & APP (THE NEW LAYOUT) --- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Cleaner, modern light grey background */
+  background-color: #f7f8fa;
+  margin: 0;
+}
+
+.App {
+  /* This makes the app container fill the whole screen */
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  box-sizing: border-box; /* Important for full-screen layouts */
+}
+
+/* --- THE MAIN CHAT WINDOW --- */
+.chat-window {
+  /* This is the new "wide" container, centered on the page */
+  width: 100%;
+  max-width: 900px; /* <--- THIS MAKES IT WIDE */
+  height: 100%;
+  max-height: 85vh; /* Give it some breathing room at the top/bottom */
+  
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* This keeps the corners rounded */
+}
+
+/* --- HEADER --- */
+.header {
+  /* Vibrant Google-style gradient */
+  background-image: linear-gradient(to right, #1a73e8, #4285f4);
+  color: white;
+  padding: 16px 24px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* --- MESSAGE LIST --- */
+.message-list {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 24px; /* More padding for a desktop look */
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* More space between messages */
+}
+
+.message {
+  padding: 12px 18px; /* Slightly larger padding */
+  border-radius: 18px;
+  max-width: 75%; /* Messages can be a bit wider */
+  line-height: 1.5;
+  word-wrap: break-word;
+  font-size: 1.05rem; /* Slightly larger text */
+}
+
+.message.user {
+  /* Match the header gradient */
+  background-image: linear-gradient(to right, #1a73e8, #4285f4);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.message.bot {
+  background-color: #f1f3f5; /* Clean light grey */
+  color: #202124; /* Darker text for readability */
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.message.bot.typing {
+  font-style: italic;
+  color: #777;
+}
+
+/* --- INPUT AREA --- */
+.input-area {
+  display: flex;
+  border-top: 1px solid #e0e0e0; /* Softer border */
+  padding: 24px;
+  background-color: #fff; /* Keep it clean */
+}
+
+.input-area input {
+  flex-grow: 1;
+  border: 1px solid #ddd;
+  border-radius: 24px; /* Modern pill shape */
+  padding: 16px 20px; /* Taller input */
+  font-size: 1.05rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-area input:focus {
+  border-color: #1a73e8;
+}
+
+.input-area button {
+  background-image: linear-gradient(to right, #1a73e8, #4285f4);
+  color: white;
+  border: none;
+  border-radius: 24px; /* Match the input */
+  padding: 0 24px;
+  margin-left: 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.input-area button:hover:not(:disabled) {
+  transform: scale(1.03);
+  box-shadow: 0 4px 15px rgba(26, 115, 232, 0.4);
+}
+
+.input-area button:disabled {
+  background-image: none;
+  background-color: #a0cfff;
+  cursor: not-allowed;
+}
